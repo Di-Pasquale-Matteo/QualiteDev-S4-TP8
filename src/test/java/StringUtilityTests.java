@@ -1,9 +1,11 @@
 import org.junit.jupiter.api.Test;
 import tp8.StringUtility;
 
+import java.util.Random;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class StringUtilityTests {
 
@@ -12,20 +14,31 @@ public class StringUtilityTests {
     public static final String SEED = "Lorem ipsum <malicious code/> dolor sit amet.";
 
     static boolean containsXmlTag(String outputString) {
-        // écrivez votre propriété à vérifier ici
-        throw new RuntimeException("not implemented");
+        boolean containsFirstTag = false;
+        for (int i = 0; i < outputString.length(); i++) {
+            if (outputString.charAt(i) == '<') containsFirstTag = true;
+            else if (outputString.charAt(i) == '>' && containsFirstTag) return true;
+        }
+        return false;
     }
     
     @Test
     void testContainsXmlTag() {
         // écrivez des tests pour valider votre propriété à vérifier
-        throw new RuntimeException("not implemented");
+        assertTrue(containsXmlTag(SEED));
+        assertFalse(containsXmlTag(">fefsdfesf<"));
+        assertTrue(containsXmlTag("zerfzed<>"));
     }
 
     static String mutation(String string) {
-        // écrivez votre fonction de mutation ici
+        String xmlTags = "</>";
+        Random random = new Random();
+        int s = random.nextInt(string.length());
+        int r = random.nextInt(xmlTags.length());
+        StringBuilder sb = new StringBuilder(string);
+        sb.setCharAt(s, xmlTags.charAt(r));
+        string = sb.toString();
         return string;
-        //throw new RuntimeException("not implemented");
     }
 
     /**
